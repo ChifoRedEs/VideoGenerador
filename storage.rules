@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Cada usuario solo puede ver y borrar sus propios vídeos.
+    // Subirlos solo lo hace el backend.
+    match /videos/{uid}/{archivo} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

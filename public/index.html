@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e0f13">
+  <title>Estudio de Vídeo IA</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Pantalla de acceso -->
+  <section id="pantalla-login" class="pantalla oculto">
+    <div class="login-caja">
+      <div class="logo">▶</div>
+      <h1>Estudio de Vídeo IA</h1>
+      <p class="texto-suave">Prototipo privado · Fase 1</p>
+      <button id="btn-login" class="btn btn-primario">Entrar con Google</button>
+      <p id="login-error" class="error oculto"></p>
+    </div>
+  </section>
+
+  <!-- Aplicación -->
+  <section id="pantalla-app" class="pantalla oculto">
+    <header class="cabecera">
+      <div class="marca"><span class="logo-mini">▶</span> Estudio de Vídeo IA</div>
+      <div class="usuario">
+        <span id="usuario-email" class="texto-suave"></span>
+        <button id="btn-logout" class="btn btn-texto">Salir</button>
+      </div>
+    </header>
+
+    <main class="contenido">
+      <!-- Formulario -->
+      <form id="form-video" class="tarjeta">
+        <h2>Nuevo vídeo</h2>
+
+        <label for="prompt">Describe el vídeo</label>
+        <textarea id="prompt" rows="5" maxlength="4000" required
+          placeholder="Ej.: Plano cinematográfico de un faro al atardecer, olas rompiendo contra las rocas, la cámara avanza lentamente hacia la luz. Sonido de mar y gaviotas."></textarea>
+        <div class="contador"><span id="contador-prompt">0</span> / 4000</div>
+
+        <details class="avanzado">
+          <summary>Prompt negativo (opcional)</summary>
+          <textarea id="negative-prompt" rows="2" maxlength="1000"
+            placeholder="Lo que NO quieres que aparezca. Ej.: texto, marcas de agua, baja calidad"></textarea>
+        </details>
+
+        <div class="fila">
+          <div class="campo">
+            <label for="modelo">Modelo</label>
+            <select id="modelo"></select>
+          </div>
+          <div class="campo">
+            <label for="formato">Formato</label>
+            <select id="formato">
+              <option value="16:9">16:9 horizontal</option>
+              <option value="9:16">9:16 vertical</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fila">
+          <div class="campo">
+            <label for="resolucion">Resolución</label>
+            <select id="resolucion"></select>
+          </div>
+          <div class="campo">
+            <label for="duracion">Duración</label>
+            <select id="duracion"></select>
+          </div>
+        </div>
+
+        <label>Imagen de partida (opcional)</label>
+        <div id="zona-imagen" class="zona-imagen">
+          <input id="input-imagen" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button type="button" id="btn-imagen" class="btn btn-secundario">Elegir imagen</button>
+          <div id="vista-imagen" class="vista-imagen oculto">
+            <img id="img-previa" alt="Imagen de partida">
+            <button type="button" id="btn-quitar-imagen" class="btn btn-texto">Quitar</button>
+          </div>
+        </div>
+        <p class="texto-suave nota">Con imagen, Veo anima esa imagen siguiendo tu prompt.</p>
+
+        <div class="coste">
+          <span>Coste estimado</span>
+          <strong id="coste">0,00 $</strong>
+        </div>
+        <p class="texto-suave nota">Se cobra en tu facturación de Google Cloud. El audio va incluido.</p>
+
+        <button type="submit" id="btn-generar" class="btn btn-primario btn-ancho">Generar vídeo</button>
+        <p id="form-error" class="error oculto"></p>
+      </form>
+
+      <!-- Galería -->
+      <section class="galeria-zona">
+        <h2>Mis vídeos</h2>
+        <div id="galeria" class="galeria"></div>
+        <p id="galeria-vacia" class="texto-suave oculto">Aún no has generado ningún vídeo.</p>
+      </section>
+    </main>
+  </section>
+
+  <div id="aviso" class="aviso oculto"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

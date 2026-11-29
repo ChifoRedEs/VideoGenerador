@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada usuario solo ve y borra sus propios trabajos.
+    // Crear y actualizar solo lo hace el backend (Cloud Functions).
+    match /trabajos/{id} {
+      allow read, delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create, update: if false;
+    }
+  }
+}
